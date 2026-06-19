@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4,#a18cd1);
+}
+
+.box{
+    border: none;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4,100px);
+    grid-template-rows: repeat(5,100px);
+    padding: 40px;
+    gap: 10px;
+    justify-content: center;
+    align-content: center;
+    scale: 0.8;
+
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.25);
+}
+
+.sbox{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 15px;
+
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sbox:hover{
+    transform: scale(1.08);
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+#screen{
+    grid-column: 1/5;
+    display: flex;
+    justify-content: end;
+    align-items: end;
+    font-size: 35px;
+    padding: 15px;
+
+    background: #222;
+    color: #00ff99;
+    border-radius: 15px;
+}
+
+/* Row 1 */
+.box .sbox:nth-child(2){background:#ff6b6b;}
+.box .sbox:nth-child(3){background:#ff9f43;}
+.box .sbox:nth-child(4){background:#feca57;}
+.box .sbox:nth-child(5){background:#5f27cd;}
+
+/* Row 2 */
+.box .sbox:nth-child(6){background:#48dbfb;}
+.box .sbox:nth-child(7){background:#1dd1a1;}
+.box .sbox:nth-child(8){background:#10ac84;}
+.box .sbox:nth-child(9){background:#341f97;}
+
+/* Row 3 */
+.box .sbox:nth-child(10){background:#ee5253;}
+.box .sbox:nth-child(11){background:#ff9ff3;}
+.box .sbox:nth-child(12){background:#54a0ff;}
+.box .sbox:nth-child(13){background:#ff6348;}
+
+/* Row 4 */
+.box .sbox:nth-child(14){background:#2ed573;}
+.box .sbox:nth-child(15){background:#70a1ff;}
+.box .sbox:nth-child(16){background:#ffa502;}
+.box .sbox:nth-child(17){background:#8e44ad;}
+</style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="sbox" id="screen">0</div>
+        <div class="sbox" onclick="cal('7')">7</div>
+        <div class="sbox"onclick="cal('8')">8</div>
+        <div class="sbox"onclick="cal('9')">9</div>
+        <div class="sbox"onclick="cal('*')">*</div>
+        <div class="sbox"onclick="cal('4')">4</div>
+        <div class="sbox"onclick="cal('5')">5</div>
+        <div class="sbox"onclick="cal('6')">6</div>
+        <div class="sbox"onclick="cal('/')">/</div>
+        <div class="sbox"onclick="cal('1')">1</div>
+        <div class="sbox"onclick="cal('2')">2</div>
+        <div class="sbox"onclick="cal('3')">3</div>
+        <div class="sbox"onclick="cal('+')">+</div>
+        <div class="sbox"onclick="cal('.')">.</div>
+        <div class="sbox"onclick="cal('0')">0</div>
+        <div class="sbox"onclick="cal('=')">=</div>
+        <div class="sbox"onclick="cal('-')">-</div>
+
+
+    </div>
+
+    
+    <script>
+        let screentxt = document.getElementById("screen").innerText;
+        function screenupdate(txt)
+        {
+            screentxt += txt
+            console.log(screentxt);
+            document.getElementById("screen").innerText=screentxt;
+
+        }
+        function cal(btn)
+        {
+            switch(btn)
+            {
+                case '1':
+                            screenupdate('1');
+                            break;
+                case '2':
+                            screenupdate('2');
+                            break;
+                case '3':
+                            screenupdate('3');
+                            break;            
+                case '4':
+                            screenupdate('4');
+                            break;   
+                case '5':
+                            screenupdate('5');
+                            break;
+                case '6':
+                            screenupdate('6');
+                            break;    
+                case '7':
+                            screenupdate('7');
+                            break;
+                case '8':
+                            screenupdate('8');
+                            break;
+                case '9':
+                            screenupdate('9');
+                            break; 
+                case '0':
+                            screenupdate('0');
+                            break;
+                case '.':
+                            screenupdate('.');
+                            break;
+                case '+':
+                            screenupdate('+');
+                            break;                                    
+                case '-':
+                            screenupdate('-');
+                            break;
+                case '*':
+                            screenupdate('*');
+                            break;
+                case '/':
+                            screenupdate('/');
+                            break;            
+                case '=': 
+                          let temp = document.getElementById("screen").innerText;
+                          temp = eval(temp)
+                          console.log(temp);
+                          document.getElementById("screen").innerText=temp
+                          break;
+
+
+                            
+                                                                                           
+                        }
+        }
+</script>
+</body>
+</html>
